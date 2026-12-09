@@ -14,3 +14,6 @@ target_include_directories(nog_lib PUBLIC include)
 
 add_executable(nog src/main.cpp)
 target_link_libraries(nog PRIVATE nog_lib)
+
+include(CTest)
+add_subdirectory(tests)
