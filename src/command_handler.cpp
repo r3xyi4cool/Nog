@@ -1,0 +1,89 @@
+#include "nog/command_handler.hpp"
+#include "nog/converter.hpp"
+#include "nog/formats.hpp"
+#include <iostream>
+
+using std::cerr;
+using std::cout;
+using std::endl;
+
+int CommandHandler::run(const std::vector<std::string> &args) const
+{
+    if (args.empty())
+    {
+        cerr << "No arguments provided. Type 'nog help' for help." << endl;
+        return 1;
+    }
+
+    std::string s = args[0];
+    log_.log("Command : " + s);
+
+    if (s == "help")
+    {
+        if (args.size() != 1)
+        {
+            cerr << "Wrong Command, Usage : nog help" << endl;
+            return 1;
+        }
+        cout << "These are the available commands: " << endl;
+        cout << " To convert File           | nog convert <from> <to> [--override]" << endl;
+        cout << " To View Previous History  | nog history " << endl;
+        cout << " Supported File Formats    | nog format" << endl;
+        cout << " Show Version              | nog --version" << endl;
+        cout << endl;
+        cout << "Options (can be used with any command):" << endl;
+        cout << " --verbose   Show extra details" << endl;
+        cout << " --override  Replace the output file if it already exists" << endl;
+    }
+    else if (s == "convert")
+    {
+        if (args.size() != 3)
+        {
+            cerr << "Wrong Command, Usage : nog convert <from> <to> [--override]" << endl;
+            return 1;
+        }
+
+        Converter converter(log_);
+        ConvertResult r = converter.convert(args[1], args[2], allowOverride_);
+        if (!r.ok)
+        {
+            cerr << r.message << endl;
+            return 1;
+        }
+        cout << r.in.string() << " -> " << r.out.string() << endl; // real conversion comes later
+    }
+    else if (s == "history")
+    {
+        if (args.size() != 1)
+        {
+            cerr << "Wrong Command, Usage : nog history" << endl;
+            return 1;
+        }
+        cout << "This is the history : " << endl;
+    }
+    else if (s == "format")
+    {
+        if (args.size() != 1)
+        {
+            cerr << "Wrong Command, Usage : nog format" << endl;
+            return 1;
+        }
+        cout << "Available Formats are :  " << endl;
+        cout << formatLines();
+    }
+    else if (s == "--version" || s == "-v")
+    {
+        if (args.size() != 1)
+        {
+            cerr << "Wrong Command, Usage : nog --version" << endl;
+            return 1;
+        }
+        cout << "Nog Version : 1.0.0" << endl;
+    }
+    else
+    {
+        cerr << "Unknown Cmd : Type 'nog help' for help " << endl;
+        return 1;
+    }
+    return 0;
+}

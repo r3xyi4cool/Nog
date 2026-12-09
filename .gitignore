@@ -1,0 +1,20 @@
+# build output
+build/
+out/
+cmake-build-*/
+
+# editor and IDE folders
+.vscode/
+.idea/
+.vs/
+.cache/
+
+# compiled files
+*.o
+*.obj
+*.a
+*.exe
+
+# misc
+*.log
+.DS_Store
