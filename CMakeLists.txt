@@ -9,7 +9,8 @@ add_library(nog_lib
     src/formats.cpp
     src/cli_parser.cpp
     src/conversion_service.cpp
-    src/command_handler.cpp)
+    src/command_handler.cpp
+    src/registry.cpp)
 target_include_directories(nog_lib PUBLIC include)
 
 add_executable(nog src/main.cpp)
