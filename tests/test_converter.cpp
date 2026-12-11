@@ -5,6 +5,25 @@
 #include "nog/logger.hpp"
 
 namespace fs = std::filesystem;
+// pretends to convert, the sample files here are not real images
+struct OkConverter : Converter
+{
+    ConvertResult convert(const fs::path &in, const fs::path &out) const override
+    {
+        ConvertResult r;
+        r.ok = true;
+        r.in = in;
+        r.out = out;
+        return r;
+    }
+};
+
+static const ConverterRegistry &testRegistry()
+{
+    static ConverterRegistry registry;
+    registry.add(Format::Png, Format::Jpeg, std::make_shared<OkConverter>());
+    return registry;
+}
 
 // creates a fresh temp folder, removes it when the test ends
 struct TempDir
@@ -30,7 +49,7 @@ TEST_CASE("valid conversion succeeds")
 {
     TempDir tmp;
     Logger log(false);
-    ConversionService c(log);
+    ConversionService c(log, testRegistry());
     fs::path in = tmp.makeFile("a.png");
 
     ConvertResult r = c.convert(in, tmp.path / "b.jpg", false);
@@ -43,7 +62,7 @@ TEST_CASE("missing input file is rejected")
 {
     TempDir tmp;
     Logger log(false);
-    ConversionService c(log);
+    ConversionService c(log, testRegistry());
 
     ConvertResult r = c.convert(tmp.path / "nope.png", tmp.path / "b.jpg", false);
     REQUIRE_FALSE(r.ok);
@@ -54,7 +73,7 @@ TEST_CASE("input that is a folder is rejected")
 {
     TempDir tmp;
     Logger log(false);
-    ConversionService c(log);
+    ConversionService c(log, testRegistry());
 
     ConvertResult r = c.convert(tmp.path, tmp.path / "b.jpg", false);
     REQUIRE_FALSE(r.ok);
@@ -64,7 +83,7 @@ TEST_CASE("output folder must exist")
 {
     TempDir tmp;
     Logger log(false);
-    ConversionService c(log);
+    ConversionService c(log, testRegistry());
     fs::path in = tmp.makeFile("a.png");
 
     ConvertResult r = c.convert(in, tmp.path / "missing" / "b.jpg", false);
@@ -76,7 +95,7 @@ TEST_CASE("output cannot be the same file as the input")
 {
     TempDir tmp;
     Logger log(false);
-    ConversionService c(log);
+    ConversionService c(log, testRegistry());
     fs::path in = tmp.makeFile("a.png");
 
     ConvertResult r = c.convert(in, in, true); // even with override
@@ -88,7 +107,7 @@ TEST_CASE("existing output needs --override")
 {
     TempDir tmp;
     Logger log(false);
-    ConversionService c(log);
+    ConversionService c(log, testRegistry());
     fs::path in = tmp.makeFile("a.png");
     fs::path out = tmp.makeFile("b.jpg");
 
@@ -109,7 +128,7 @@ TEST_CASE("output name only is placed next to the input")
 {
     TempDir tmp;
     Logger log(false);
-    ConversionService c(log);
+    ConversionService c(log, testRegistry());
     fs::path in = tmp.makeFile("a.png");
 
     ConvertResult r = c.convert(in, "b.jpg", false);

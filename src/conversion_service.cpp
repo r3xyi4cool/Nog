@@ -48,6 +48,11 @@ ConvertResult ConversionService::convert(const fs::path &in, fs::path out,
         log_.log("Output exists, --override given, it will be replaced");
     }
 
-    r.ok = true; // real conversion comes later
-    return r;
+    const Converter *converter = registry_.find(detectFormat(in), formatFromExtension(out));
+    if (!converter)
+    {
+        r.message = "No converter for these formats : " + in.string() + " -> " + out.string();
+        return r;
+    }
+    return converter->convert(in, out);
 }

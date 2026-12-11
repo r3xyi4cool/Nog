@@ -1,6 +1,8 @@
 #include "nog/command_handler.hpp"
 #include "nog/conversion_service.hpp"
 #include "nog/formats.hpp"
+#include "nog/image_converter.hpp"
+#include <memory>
 #include <iostream>
 
 using std::cerr;
@@ -43,7 +45,12 @@ int CommandHandler::run(const std::vector<std::string> &args) const
             return 1;
         }
 
-        ConversionService converter(log_);
+        ConverterRegistry registry;
+        auto images = std::make_shared<ImageConverter>();
+        registry.add(Format::Png, Format::Jpeg, images);
+        registry.add(Format::Jpeg, Format::Png, images);
+
+        ConversionService converter(log_, registry);
         ConvertResult r = converter.convert(args[1], args[2], allowOverride_);
         if (!r.ok)
         {

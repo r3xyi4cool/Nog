@@ -10,11 +10,15 @@ add_library(nog_lib
     src/cli_parser.cpp
     src/conversion_service.cpp
     src/command_handler.cpp
-    src/registry.cpp)
+    src/registry.cpp
+    src/image_converter.cpp)
 target_include_directories(nog_lib PUBLIC include)
 
 add_executable(nog src/main.cpp)
 target_link_libraries(nog PRIVATE nog_lib)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(MAGICK REQUIRED IMPORTED_TARGET Magick++)
+target_link_libraries(nog_lib PUBLIC PkgConfig::MAGICK)
 
 include(CTest)
 add_subdirectory(tests)

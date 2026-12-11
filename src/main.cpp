@@ -2,9 +2,11 @@
 #include "nog/command_handler.hpp"
 #include "nog/logger.hpp"
 #include <iostream>
+#include <Magick++.h>
 
 int main(int argc, char *argv[])
 {
+    Magick::InitializeMagick(argv[0]);
     CliParser parser;
     ParsedArgs parsed = parser.parse(argc, argv);
 
