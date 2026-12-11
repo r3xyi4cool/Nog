@@ -1,7 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <filesystem>
 #include <fstream>
-#include "nog/converter.hpp"
+#include "nog/conversion_service.hpp"
 #include "nog/logger.hpp"
 
 namespace fs = std::filesystem;

@@ -37,7 +37,7 @@ TEST_CASE("unknown option sets an error")
     REQUIRE(r.error == "Unknown option : --bogus");
 }
 
-TEST_CASE("--version is kept as a normal argument")
+TEST_CASE("version flag is kept as a normal argument")
 {
     ParsedArgs r = parse({"--version"});
     REQUIRE(r.error.empty());
