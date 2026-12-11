@@ -3,7 +3,7 @@
 
 namespace fs = std::filesystem;
 
-ConvertResult Converter::convert(const fs::path &in, fs::path out,
+ConvertResult ConversionService::convert(const fs::path &in, fs::path out,
                                  bool allowOverride) const
 {
     ConvertResult r;

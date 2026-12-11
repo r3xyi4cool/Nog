@@ -43,7 +43,7 @@ int CommandHandler::run(const std::vector<std::string> &args) const
             return 1;
         }
 
-        Converter converter(log_);
+        ConversionService converter(log_);
         ConvertResult r = converter.convert(args[1], args[2], allowOverride_);
         if (!r.ok)
         {

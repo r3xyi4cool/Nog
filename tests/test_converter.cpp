@@ -30,7 +30,7 @@ TEST_CASE("valid conversion succeeds")
 {
     TempDir tmp;
     Logger log(false);
-    Converter c(log);
+    ConversionService c(log);
     fs::path in = tmp.makeFile("a.png");
 
     ConvertResult r = c.convert(in, tmp.path / "b.jpg", false);
@@ -43,7 +43,7 @@ TEST_CASE("missing input file is rejected")
 {
     TempDir tmp;
     Logger log(false);
-    Converter c(log);
+    ConversionService c(log);
 
     ConvertResult r = c.convert(tmp.path / "nope.png", tmp.path / "b.jpg", false);
     REQUIRE_FALSE(r.ok);
@@ -54,7 +54,7 @@ TEST_CASE("input that is a folder is rejected")
 {
     TempDir tmp;
     Logger log(false);
-    Converter c(log);
+    ConversionService c(log);
 
     ConvertResult r = c.convert(tmp.path, tmp.path / "b.jpg", false);
     REQUIRE_FALSE(r.ok);
@@ -64,7 +64,7 @@ TEST_CASE("output folder must exist")
 {
     TempDir tmp;
     Logger log(false);
-    Converter c(log);
+    ConversionService c(log);
     fs::path in = tmp.makeFile("a.png");
 
     ConvertResult r = c.convert(in, tmp.path / "missing" / "b.jpg", false);
@@ -76,7 +76,7 @@ TEST_CASE("output cannot be the same file as the input")
 {
     TempDir tmp;
     Logger log(false);
-    Converter c(log);
+    ConversionService c(log);
     fs::path in = tmp.makeFile("a.png");
 
     ConvertResult r = c.convert(in, in, true); // even with override
@@ -88,7 +88,7 @@ TEST_CASE("existing output needs --override")
 {
     TempDir tmp;
     Logger log(false);
-    Converter c(log);
+    ConversionService c(log);
     fs::path in = tmp.makeFile("a.png");
     fs::path out = tmp.makeFile("b.jpg");
 
@@ -109,7 +109,7 @@ TEST_CASE("output name only is placed next to the input")
 {
     TempDir tmp;
     Logger log(false);
-    Converter c(log);
+    ConversionService c(log);
     fs::path in = tmp.makeFile("a.png");
 
     ConvertResult r = c.convert(in, "b.jpg", false);

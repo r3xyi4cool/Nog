@@ -1,20 +1,13 @@
 #pragma once
 #include <filesystem>
-#include <string>
+#include "nog/converter.hpp"
 #include "nog/logger.hpp"
 
-struct ConvertResult
-{
-    bool ok = false;
-    std::string message; // error text when ok is false
-    std::filesystem::path in;
-    std::filesystem::path out;
-};
 
-class Converter
+class ConversionService
 {
 public:
-    explicit Converter(const Logger &log) : log_(log) {}
+    explicit ConversionService(const Logger &log) : log_(log) {}
     ConvertResult convert(const std::filesystem::path &in,
                           std::filesystem::path out,
                           bool allowOverride) const;
