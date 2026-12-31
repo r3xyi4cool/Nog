@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
-#include "nog/logger.hpp"
+#include "nog/cli/logger.hpp"
 
 class CommandHandler
 {

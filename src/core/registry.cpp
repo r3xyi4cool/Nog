@@ -1,4 +1,4 @@
-#include "nog/registry.hpp"
+#include "nog/core/registry.hpp"
 
 bool ConverterRegistry::add(Format from, Format to, std::shared_ptr<Converter> converter)
 {

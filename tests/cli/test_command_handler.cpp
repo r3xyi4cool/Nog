@@ -1,7 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <string>
 #include <vector>
-#include "nog/command_handler.hpp"
+#include "nog/cli/command_handler.hpp"
 
 static int run(std::vector<std::string> args, bool allowOverride = false)
 {

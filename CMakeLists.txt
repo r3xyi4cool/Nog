@@ -5,13 +5,13 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_library(nog_lib
-    src/logger.cpp
-    src/formats.cpp
-    src/cli_parser.cpp
-    src/conversion_service.cpp
-    src/command_handler.cpp
-    src/registry.cpp
-    src/image_converter.cpp)
+    src/cli/logger.cpp
+    src/cli/cli_parser.cpp
+    src/cli/command_handler.cpp
+    src/core/formats.cpp
+    src/core/conversion_service.cpp
+    src/core/registry.cpp
+    src/converters/image_converter.cpp)
 target_include_directories(nog_lib PUBLIC include)
 
 add_executable(nog src/main.cpp)

@@ -1,4 +1,4 @@
-#include "nog/cli_parser.hpp"
+#include "nog/cli/cli_parser.hpp"
 
 ParsedArgs CliParser::parse(int argc, char *argv[]) const
 {

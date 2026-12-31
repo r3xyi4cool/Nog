@@ -5,11 +5,11 @@ FetchContent_Declare(Catch2
 FetchContent_MakeAvailable(Catch2)
 
 add_executable(nog_tests
-    test_cli_parser.cpp
-    test_formats.cpp
-    test_converter.cpp
-    test_command_handler.cpp
-    test_registry.cpp)
+    cli/test_cli_parser.cpp
+    cli/test_command_handler.cpp
+    core/test_formats.cpp
+    core/test_converter.cpp
+    core/test_registry.cpp)
 target_link_libraries(nog_tests PRIVATE nog_lib Catch2::Catch2WithMain)
 
 list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)

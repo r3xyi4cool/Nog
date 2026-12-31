@@ -1,5 +1,5 @@
-#include "nog/image_converter.hpp"
-#include "nog/formats.hpp"
+#include "nog/converters/image_converter.hpp"
+#include "nog/core/formats.hpp"
 #include <Magick++.h>
 
 ConvertResult ImageConverter::convert(const std::filesystem::path &in,

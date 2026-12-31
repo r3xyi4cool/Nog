@@ -1,4 +1,4 @@
-#include "nog/logger.hpp"
+#include "nog/cli/logger.hpp"
 #include <iostream>
 
 void Logger::log(const std::string &msg) const

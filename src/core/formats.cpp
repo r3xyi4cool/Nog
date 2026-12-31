@@ -1,7 +1,7 @@
 #include <algorithm>
 #include <cctype>
 #include <fstream>
-#include "nog/formats.hpp"
+#include "nog/core/formats.hpp"
 
 std::string formatLines()
 {

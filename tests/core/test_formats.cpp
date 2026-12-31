@@ -2,7 +2,7 @@
 #include <string>
 #include <filesystem>
 #include <fstream>
-#include "nog/formats.hpp"
+#include "nog/core/formats.hpp"
 
 TEST_CASE("format list contains the supported formats")
 {

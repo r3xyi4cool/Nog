@@ -1,8 +1,8 @@
 #include <catch2/catch_test_macros.hpp>
 #include <filesystem>
 #include <fstream>
-#include "nog/conversion_service.hpp"
-#include "nog/logger.hpp"
+#include "nog/core/conversion_service.hpp"
+#include "nog/cli/logger.hpp"
 
 namespace fs = std::filesystem;
 // pretends to convert, the sample files here are not real images

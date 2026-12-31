@@ -1,8 +1,8 @@
 #pragma once
 #include <filesystem>
-#include "nog/converter.hpp"
-#include "nog/logger.hpp"
-#include "nog/registry.hpp"
+#include "nog/core/converter.hpp"
+#include "nog/cli/logger.hpp"
+#include "nog/core/registry.hpp"
 
 class ConversionService
 {

@@ -1,6 +1,6 @@
-#include "nog/cli_parser.hpp"
-#include "nog/command_handler.hpp"
-#include "nog/logger.hpp"
+#include "nog/cli/cli_parser.hpp"
+#include "nog/cli/command_handler.hpp"
+#include "nog/cli/logger.hpp"
 #include <iostream>
 #include <Magick++.h>
 

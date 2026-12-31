@@ -1,7 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <string>
 #include <vector>
-#include "nog/cli_parser.hpp"
+#include "nog/cli/cli_parser.hpp"
 
 // builds a fake argc/argv from a list of strings
 static ParsedArgs parse(std::vector<std::string> input)

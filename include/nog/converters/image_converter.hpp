@@ -1,5 +1,5 @@
 #pragma once
-#include "nog/converter.hpp"
+#include "nog/core/converter.hpp"
 
 class ImageConverter : public Converter
 {

@@ -1,7 +1,7 @@
-#include "nog/command_handler.hpp"
-#include "nog/conversion_service.hpp"
-#include "nog/formats.hpp"
-#include "nog/image_converter.hpp"
+#include "nog/cli/command_handler.hpp"
+#include "nog/core/conversion_service.hpp"
+#include "nog/core/formats.hpp"
+#include "nog/converters/image_converter.hpp"
 #include <memory>
 #include <iostream>
 

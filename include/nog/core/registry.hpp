@@ -2,8 +2,8 @@
 #include <map>
 #include <memory>
 #include <utility>
-#include "nog/converter.hpp"
-#include "nog/formats.hpp"
+#include "nog/core/converter.hpp"
+#include "nog/core/formats.hpp"
 
 class ConverterRegistry
 {
