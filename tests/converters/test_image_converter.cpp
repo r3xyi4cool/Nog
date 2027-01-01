@@ -1,5 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 #include <filesystem>
+#include <Magick++.h>
 #include "nog/converters/image_converter.hpp"
 #include "nog/core/formats.hpp"
 
@@ -81,4 +82,49 @@ TEST_CASE("image converter converts sample jpg to png")
     REQUIRE(fs::is_regular_file(out));
     REQUIRE(fs::file_size(out) > 0);
     REQUIRE(formatFromHeader(out) == Format::Png);
+}
+
+TEST_CASE("image converter applies quality and resize options")
+{
+    ImageTempDir tmp;
+    ImageConverter converter;
+    fs::path samplePng = fs::path(NOG_TEST_FILES_DIR) / "photo.png";
+    REQUIRE(fs::is_regular_file(samplePng));
+
+    SECTION("resize constrains output dimensions")
+    {
+        fs::path out = tmp.path / "resized.png";
+        ConvertOptions opts;
+        opts.resize = "100x100";
+        ConvertResult r = converter.convert(samplePng, out, opts);
+        REQUIRE(r.ok);
+
+        Magick::Image img;
+        img.read(out.string());
+        REQUIRE(img.columns() <= 100);
+        REQUIRE(img.rows() <= 100);
+    }
+
+    SECTION("lower quality produces smaller jpeg than high quality")
+    {
+        fs::path lowOut = tmp.path / "low.jpg";
+        fs::path highOut = tmp.path / "high.jpg";
+        ConvertOptions lowOpts;
+        lowOpts.quality = 20;
+        ConvertOptions highOpts;
+        highOpts.quality = 95;
+
+        REQUIRE(converter.convert(samplePng, lowOut, lowOpts).ok);
+        REQUIRE(converter.convert(samplePng, highOut, highOpts).ok);
+        REQUIRE(fs::file_size(lowOut) < fs::file_size(highOut));
+    }
+
+    SECTION("invalid resize geometry fails cleanly")
+    {
+        fs::path out = tmp.path / "bad.png";
+        ConvertOptions opts;
+        opts.resize = "not-a-size";
+        ConvertResult r = converter.convert(samplePng, out, opts);
+        REQUIRE_FALSE(r.ok);
+    }
 }

@@ -34,8 +34,10 @@ int CommandHandler::run(const std::vector<std::string> &args) const
         cout << " Show Version              | nog --version" << endl;
         cout << endl;
         cout << "Options (can be used with any command):" << endl;
-        cout << " --verbose   Show extra details" << endl;
-        cout << " --override  Replace the output file if it already exists" << endl;
+        cout << " --verbose          Show extra details" << endl;
+        cout << " --override         Replace the output file if it already exists" << endl;
+        cout << " --quality <1-100>  Image compression quality (e.g. --quality 80)" << endl;
+        cout << " --resize <WxH>     Resize image geometry (e.g. --resize 800x600)" << endl;
     }
     else if (s == "convert")
     {
@@ -59,7 +61,7 @@ int CommandHandler::run(const std::vector<std::string> &args) const
         }
 
         ConversionService converter(log_, registry);
-        ConvertResult r = converter.convert(args[1], args[2], allowOverride_);
+        ConvertResult r = converter.convert(args[1], args[2], allowOverride_, options_);
         if (!r.ok)
         {
             cerr << r.message << endl;

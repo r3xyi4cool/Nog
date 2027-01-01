@@ -5,5 +5,6 @@ class ImageConverter : public Converter
 {
 public:
     ConvertResult convert(const std::filesystem::path &in,
-                          const std::filesystem::path &out) const override;
+                          const std::filesystem::path &out,
+                          const ConvertOptions &options = {}) const override;
 };

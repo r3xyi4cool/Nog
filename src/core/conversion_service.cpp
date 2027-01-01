@@ -4,7 +4,8 @@
 namespace fs = std::filesystem;
 
 ConvertResult ConversionService::convert(const fs::path &in, fs::path out,
-                                 bool allowOverride) const
+                                 bool allowOverride,
+                                 const ConvertOptions &options) const
 {
     ConvertResult r;
     r.in = in;
@@ -54,5 +55,5 @@ ConvertResult ConversionService::convert(const fs::path &in, fs::path out,
         r.message = "No converter for these formats : " + in.string() + " -> " + out.string();
         return r;
     }
-    return converter->convert(in, out);
+    return converter->convert(in, out, options);
 }

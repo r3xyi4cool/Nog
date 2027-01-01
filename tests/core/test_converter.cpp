@@ -8,7 +8,8 @@ namespace fs = std::filesystem;
 // pretends to convert, the sample files here are not real images
 struct OkConverter : Converter
 {
-    ConvertResult convert(const fs::path &in, const fs::path &out) const override
+    ConvertResult convert(const fs::path &in, const fs::path &out,
+                          const ConvertOptions &) const override
     {
         ConvertResult r;
         r.ok = true;

@@ -17,6 +17,6 @@ int main(int argc, char *argv[])
     }
 
     Logger log(parsed.verbose);
-    CommandHandler handler(log, parsed.allowOverride);
+    CommandHandler handler(log, parsed.allowOverride, parsed.options);
     return handler.run(parsed.args);
 }

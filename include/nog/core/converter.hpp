@@ -1,6 +1,13 @@
 #pragma once
 #include <filesystem>
+#include <optional>
 #include <string>
+
+struct ConvertOptions
+{
+    std::optional<int> quality; // 1-100 for lossy image formats
+    std::string resize;         // ImageMagick geometry, e.g. "800x600"
+};
 
 struct ConvertResult
 {
@@ -17,5 +24,6 @@ public:
     virtual ~Converter() = default;
 
     virtual ConvertResult convert(const std::filesystem::path &in,
-                                  const std::filesystem::path &out) const = 0;
+                                  const std::filesystem::path &out,
+                                  const ConvertOptions &options = {}) const = 0;
 };

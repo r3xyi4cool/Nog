@@ -51,3 +51,27 @@ TEST_CASE("empty argument list gives no error")
     REQUIRE(r.error.empty());
     REQUIRE(r.args.empty());
 }
+
+TEST_CASE("quality and resize flags are parsed")
+{
+    ParsedArgs r = parse({"convert", "a.png", "b.jpg", "--quality", "80", "--resize", "800x600"});
+    REQUIRE(r.error.empty());
+    REQUIRE(r.options.quality.has_value());
+    REQUIRE(*r.options.quality == 80);
+    REQUIRE(r.options.resize == "800x600");
+    REQUIRE(r.args.size() == 3);
+}
+
+TEST_CASE("invalid quality values return an error")
+{
+    REQUIRE_FALSE(parse({"convert", "a.png", "b.jpg", "--quality"}).error.empty());
+    REQUIRE_FALSE(parse({"convert", "a.png", "b.jpg", "--quality", "0"}).error.empty());
+    REQUIRE_FALSE(parse({"convert", "a.png", "b.jpg", "--quality", "101"}).error.empty());
+    REQUIRE_FALSE(parse({"convert", "a.png", "b.jpg", "--quality", "abc"}).error.empty());
+    REQUIRE_FALSE(parse({"convert", "a.png", "b.jpg", "--quality", "80px"}).error.empty());
+}
+
+TEST_CASE("missing resize value returns an error")
+{
+    REQUIRE_FALSE(parse({"convert", "a.png", "b.jpg", "--resize"}).error.empty());
+}

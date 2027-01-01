@@ -11,7 +11,8 @@ public:
         : log_(log), registry_(registry) {}
     ConvertResult convert(const std::filesystem::path &in,
                           std::filesystem::path out,
-                          bool allowOverride) const;
+                          bool allowOverride,
+                          const ConvertOptions &options = {}) const;
 
 private:
     const Logger &log_;

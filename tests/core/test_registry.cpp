@@ -6,7 +6,8 @@
 struct FakeConverter : Converter
 {
     ConvertResult convert(const std::filesystem::path &,
-                          const std::filesystem::path &) const override
+                          const std::filesystem::path &,
+                          const ConvertOptions &) const override
     {
         return {};
     }

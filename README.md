@@ -7,18 +7,18 @@ A small command-line file converter written in C++17.
 - **Phase 1: done.** Single-file prototype with argument parsing, validation checks and basic commands.
 - **Phase 2: done.** CMake build, modules (logger, CLI parser, conversion service, command handler) and tests.
 - **Phase 3: done.** `Converter` interface, converter registry, format detection (extension, then file header) and tests.
-- **Phase 4: in progress.** Image conversion with ImageMagick.
+- **Phase 4: done.** Image conversion with ImageMagick.
   - [x] Choose a library
   - [x] PNG ⇄ JPG/JPEG
   - [x] BMP
   - [x] WebP
   - [x] TIFF
+  - [x] Quality and resize options
   - [x] Tests with sample images
-  - [ ] Quality and resize options
 
 Supported conversions so far: **PNG ⇄ JPG/JPEG ⇄ WebP ⇄ BMP ⇄ TIFF**.
 
-**Next up:** Finish Phase 4 (quality and resize options), then start **Phase 5: Batch conversion** (multiple files, directories, filtering, recursive `-r`, summary).
+**Next up:** **Phase 5: Batch conversion** (multiple files, directories, filtering, recursive `-r`, summary).
 
 ## Requirements
 
@@ -47,11 +47,12 @@ Install ImageMagick:
     ./build/nog help
     ./build/nog format
     ./build/nog --version
-    ./build/nog convert <input> <output> [--override] [--verbose]
+    ./build/nog convert <input> <output> [--override] [--verbose] [--quality <1-100>] [--resize <WxH>]
 
 Example:
 
     ./build/nog convert photo.png photo.jpg
+    ./build/nog convert photo.png photo.jpg --quality 80 --resize 800x600
 
 - An output name without a folder is saved next to the input file.
 - The output folder must already exist.
