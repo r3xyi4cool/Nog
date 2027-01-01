@@ -18,3 +18,6 @@ cmake-build-*/
 # misc
 *.log
 .DS_Store
+
+# conversion output
+test_files/converted/
