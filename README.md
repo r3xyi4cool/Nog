@@ -10,8 +10,15 @@ A small command-line file converter written in C++17.
 - **Phase 4: in progress.** Image conversion with ImageMagick.
   - [x] Choose a library
   - [x] PNG ⇄ JPG/JPEG
+  - [x] BMP
+  - [x] WebP
+  - [x] TIFF
+  - [x] Tests with sample images
+  - [ ] Quality and resize options
 
-Only PNG ⇄ JPG/JPEG conversion works so far.
+Supported conversions so far: **PNG ⇄ JPG/JPEG ⇄ WebP ⇄ BMP ⇄ TIFF**.
+
+**Next up:** Finish Phase 4 (quality and resize options), then start **Phase 5: Batch conversion** (multiple files, directories, filtering, recursive `-r`, summary).
 
 ## Requirements
 
