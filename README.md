@@ -1,60 +1,99 @@
 # nog
 
-A small command-line file converter written in C++17.
+A fast, lightweight command-line file converter written in C++17.
 
-## Status
+## Features
 
-- **Phase 1: done.** Single-file prototype with argument parsing, validation checks and basic commands.
-- **Phase 2: done.** CMake build, modules (logger, CLI parser, conversion service, command handler) and tests.
-- **Phase 3: done.** `Converter` interface, converter registry, format detection (extension, then file header) and tests.
-- **Phase 4: done.** Image conversion with ImageMagick.
-  - [x] Choose a library
-  - [x] PNG ⇄ JPG/JPEG
-  - [x] BMP
-  - [x] WebP
-  - [x] TIFF
-  - [x] Quality and resize options
-  - [x] Tests with sample images
-
-Supported conversions so far: **PNG ⇄ JPG/JPEG ⇄ WebP ⇄ BMP ⇄ TIFF**.
-
-**Next up:** **Phase 5: Batch conversion** (multiple files, directories, filtering, recursive `-r`, summary).
+- Convert between **PNG, JPG/JPEG, WebP, BMP, and TIFF** using ImageMagick (`Magick++`)
+- Automatic format detection by file extension and magic-byte header
+- Compression quality control (`--quality <1-100>`)
+- Image resizing with aspect-ratio preservation (`--resize <WxH>`)
+- Safe output handling (won't overwrite existing files without `--override`, never overwrites the input)
+- Transparent regions are flattened onto a white background when converting to JPEG
 
 ## Requirements
 
 - CMake 3.20 or newer
 - A C++17 compiler
-- ImageMagick (Magick++) and pkg-config
-- Git and internet access on the first build, to download Catch2
+- ImageMagick (`Magick++`) and `pkg-config`
+- Git (and internet access on the first build to fetch Catch2)
 
-Install ImageMagick:
+### Install Dependencies
 
-    sudo pacman -S imagemagick                       # Arch
-    sudo dnf install ImageMagick-c++-devel           # Fedora
-    sudo apt install libmagick++-dev pkg-config      # Ubuntu / Debian
+```bash
+# Arch Linux
+sudo pacman -S imagemagick pkgconf
 
-## Build
+# Fedora
+sudo dnf install ImageMagick-c++-devel pkgconf-pkg-config
 
-    cmake -S . -B build
-    cmake --build build
+# Ubuntu / Debian
+sudo apt install libmagick++-dev pkg-config
+```
 
-## Test
+## Build & Test
 
-    ctest --test-dir build --output-on-failure
+```bash
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
 
 ## Usage
 
-    ./build/nog help
-    ./build/nog format
-    ./build/nog --version
-    ./build/nog convert <input> <output> [--override] [--verbose] [--quality <1-100>] [--resize <WxH>]
+```text
+nog help
+nog format
+nog history
+nog --version
+nog convert <input> <output> [options]
+```
 
-Example:
+### Options
 
-    ./build/nog convert photo.png photo.jpg
-    ./build/nog convert photo.png photo.jpg --quality 80 --resize 800x600
+| Flag | Description |
+| --- | --- |
+| `--override` | Replace the output file if it already exists |
+| `--quality <1-100>` | Set image compression quality (for lossy formats) |
+| `--resize <WxH>` | Resize image using ImageMagick geometry (e.g. `800x600`, `800x600!`) |
+| `--verbose` | Print extra diagnostic output |
 
-- An output name without a folder is saved next to the input file.
-- The output folder must already exist.
-- `--override` replaces an existing output file.
-- Transparent areas become white when converting to JPG.
+### Examples
+
+```bash
+# Basic conversion
+./build/nog convert photo.png photo.jpg
+
+# Convert to WebP with quality and resize
+./build/nog convert photo.png photo.webp --quality 80 --resize 800x600
+
+# Replace an existing output file with verbose logging
+./build/nog convert photo.png out/photo.tiff --override --verbose
+```
+
+**Notes:**
+- An output filename without a directory is saved next to the input file.
+- The output directory must already exist.
+
+## Project Structure
+
+```text
+include/nog/
+├── cli/         # Argument parsing, command dispatch, logging
+├── core/        # Converter interface, registry, format detection, service
+└── converters/  # Format-specific backends (ImageMagick)
+src/             # Matching implementation files + main.cpp
+tests/           # Catch2 unit and sample-image integration tests
+```
+
+## Roadmap
+
+- Batch conversion (multiple files, directories, filtering, recursive `-r`)
+- Conversion history file and user config defaults
+- Audio conversion via FFmpeg (WAV, MP3, FLAC, AAC, OGG)
+- Document conversion via pandoc (Markdown, HTML, TXT, DOCX, PDF output)
+- CI pipeline, sanitizers, and cross-platform releases
+
+## License
+
+MIT — see [LICENSE](LICENSE) for details.
