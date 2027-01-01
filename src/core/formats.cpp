@@ -5,7 +5,7 @@
 
 std::string formatLines()
 {
-    return " | Image Files : jpg ,png ,webp ,jpeg  \n"
+    return " | Image Files : jpg ,jpeg ,png ,webp ,bmp ,tiff \n"
            " | Documents   : docx ,pdf \n";
 }
 
@@ -24,6 +24,10 @@ Format formatFromExtension(const std::filesystem::path &p)
         return Format::Png;
     if (ext == ".webp")
         return Format::Webp;
+    if (ext == ".bmp")
+        return Format::Bmp;
+    if (ext == ".tif" || ext == ".tiff")
+        return Format::Tiff;
     if (ext == ".pdf")
         return Format::Pdf;
     if (ext == ".docx")
@@ -51,6 +55,12 @@ Format formatFromHeader(const std::filesystem::path &p)
         return Format::Pdf;
     if (data.size() == 12 && data.rfind("RIFF", 0) == 0 && data.compare(8, 4, "WEBP") == 0)
         return Format::Webp;
+    if (data.size() >= 2 && data[0] == 'B' && data[1] == 'M')
+        return Format::Bmp;
+    if (data.size() >= 4 &&
+        ((data[0] == 'I' && data[1] == 'I' && data[2] == '*' && data[3] == '\0') ||
+         (data[0] == 'M' && data[1] == 'M' && data[2] == '\0' && data[3] == '*')))
+        return Format::Tiff;
 
     return Format::Unknown;
 }

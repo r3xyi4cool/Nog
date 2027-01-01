@@ -47,8 +47,16 @@ int CommandHandler::run(const std::vector<std::string> &args) const
 
         ConverterRegistry registry;
         auto images = std::make_shared<ImageConverter>();
-        registry.add(Format::Png, Format::Jpeg, images);
-        registry.add(Format::Jpeg, Format::Png, images);
+        const std::vector<Format> imageFormats = {
+            Format::Png, Format::Jpeg, Format::Webp, Format::Bmp, Format::Tiff};
+        for (Format from : imageFormats)
+        {
+            for (Format to : imageFormats)
+            {
+                if (from != to)
+                    registry.add(from, to, images);
+            }
+        }
 
         ConversionService converter(log_, registry);
         ConvertResult r = converter.convert(args[1], args[2], allowOverride_);
@@ -57,7 +65,7 @@ int CommandHandler::run(const std::vector<std::string> &args) const
             cerr << r.message << endl;
             return 1;
         }
-        cout << r.in.string() << " -> " << r.out.string() << endl; // real conversion comes later
+        cout << r.in.string() << " -> " << r.out.string() << endl;
     }
     else if (s == "history")
     {
