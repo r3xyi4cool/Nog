@@ -1,27 +1,21 @@
 # nog
 
-A fast, lightweight command-line file converter written in C++17.
+A simple, fast CLI file converter written in C++17.
 
 ## Features
 
-- Convert between **PNG, JPG/JPEG, WebP, BMP, and TIFF** using ImageMagick (`Magick++`)
-- Automatic format detection by file extension and magic-byte header
-- Compression quality control (`--quality <1-100>`)
-- Image resizing with aspect-ratio preservation (`--resize <WxH>`)
-- Safe output handling (won't overwrite existing files without `--override`, never overwrites the input)
-- Transparent regions are flattened onto a white background when converting to JPEG
+- Convert between **PNG, JPG/JPEG, WebP, BMP, and TIFF** (via ImageMagick)
+- Format detection by extension and file header
+- Batch conversion for multiple files and directories (with `-r` recursive mode and `--filter`)
+- Quality (`--quality`) and resize (`--resize`) options
+- Safe overwrite handling (`--override`)
 
-## Requirements
+## Install
 
-- CMake 3.20 or newer
-- A C++17 compiler
-- ImageMagick (`Magick++`) and `pkg-config`
-- Git (and internet access on the first build to fetch Catch2)
-
-### Install Dependencies
+Requires CMake 3.20+, a C++17 compiler, ImageMagick (`Magick++`), and `pkg-config`.
 
 ```bash
-# Arch Linux
+# Arch
 sudo pacman -S imagemagick pkgconf
 
 # Fedora
@@ -41,59 +35,42 @@ ctest --test-dir build --output-on-failure
 
 ## Usage
 
-```text
-nog help
-nog format
-nog history
-nog --version
-nog convert <input> <output> [options]
+```bash
+# Single file
+nog convert photo.png photo.jpg
+
+# With quality and resize
+nog convert photo.png photo.webp --quality 80 --resize 800x600
+
+# Multiple files
+nog convert a.png b.png --to jpg --out-dir ./out
+
+# Whole directory (recursive + filtered)
+nog convert ./photos -r --filter "*.png" --to webp --out-dir ./out
 ```
 
 ### Options
 
 | Flag | Description |
 | --- | --- |
-| `--override` | Replace the output file if it already exists |
-| `--quality <1-100>` | Set image compression quality (for lossy formats) |
-| `--resize <WxH>` | Resize image using ImageMagick geometry (e.g. `800x600`, `800x600!`) |
-| `--verbose` | Print extra diagnostic output |
+| `--to <fmt>` | Target format for batch mode (`jpg`, `png`, `webp`, `bmp`, `tiff`) |
+| `--out-dir <dir>` | Output directory for batch mode |
+| `--filter <pat>` | Filter batch inputs by extension or wildcard (e.g. `.png`, `*.png`) |
+| `-r`, `--recursive` | Include subdirectories in batch mode |
+| `--quality <1-100>` | Image compression quality |
+| `--resize <WxH>` | Resize image (e.g. `800x600`) |
+| `--override` | Replace existing output files |
+| `--verbose` | Print extra logs |
 
-### Examples
-
-```bash
-# Basic conversion
-./build/nog convert photo.png photo.jpg
-
-# Convert to WebP with quality and resize
-./build/nog convert photo.png photo.webp --quality 80 --resize 800x600
-
-# Replace an existing output file with verbose logging
-./build/nog convert photo.png out/photo.tiff --override --verbose
-```
-
-**Notes:**
-- An output filename without a directory is saved next to the input file.
-- The output directory must already exist.
-
-## Project Structure
-
-```text
-include/nog/
-├── cli/         # Argument parsing, command dispatch, logging
-├── core/        # Converter interface, registry, format detection, service
-└── converters/  # Format-specific backends (ImageMagick)
-src/             # Matching implementation files + main.cpp
-tests/           # Catch2 unit and sample-image integration tests
-```
+Other commands: `nog help`, `nog format`, `nog history`, `nog --version`.
 
 ## Roadmap
 
-- Batch conversion (multiple files, directories, filtering, recursive `-r`)
-- Conversion history file and user config defaults
-- Audio conversion via FFmpeg (WAV, MP3, FLAC, AAC, OGG)
-- Document conversion via pandoc (Markdown, HTML, TXT, DOCX, PDF output)
-- CI pipeline, sanitizers, and cross-platform releases
+- Persistent history & config file
+- Audio conversion (FFmpeg)
+- Document conversion (pandoc)
+- CI & cross-platform releases
 
 ## License
 
-MIT — see [LICENSE](LICENSE) for details.
+MIT — see [LICENSE](LICENSE).
