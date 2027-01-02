@@ -9,6 +9,7 @@ add_executable(nog_tests
     cli/test_command_handler.cpp
     core/test_formats.cpp
     core/test_converter.cpp
+    core/test_batch.cpp
     core/test_registry.cpp
     converters/test_image_converter.cpp)
 target_link_libraries(nog_tests PRIVATE nog_lib Catch2::Catch2WithMain)

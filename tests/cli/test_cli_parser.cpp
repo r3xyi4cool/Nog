@@ -75,3 +75,31 @@ TEST_CASE("missing resize value returns an error")
 {
     REQUIRE_FALSE(parse({"convert", "a.png", "b.jpg", "--resize"}).error.empty());
 }
+
+TEST_CASE("batch flags are parsed")
+{
+    ParsedArgs r = parse({"convert", "photos", "-r", "--to", "jpg",
+                          "--filter", ".png", "--out-dir", "out"});
+    REQUIRE(r.error.empty());
+    REQUIRE(r.recursive);
+    REQUIRE(r.toFormat == "jpg");
+    REQUIRE(r.filter == ".png");
+    REQUIRE(r.outDir == "out");
+    REQUIRE(r.args.size() == 2);
+    REQUIRE(r.args[0] == "convert");
+    REQUIRE(r.args[1] == "photos");
+}
+
+TEST_CASE("long recursive flag is parsed")
+{
+    ParsedArgs r = parse({"convert", "photos", "--recursive", "--to", "webp"});
+    REQUIRE(r.error.empty());
+    REQUIRE(r.recursive);
+}
+
+TEST_CASE("missing batch flag values return errors")
+{
+    REQUIRE_FALSE(parse({"convert", "a.png", "--to"}).error.empty());
+    REQUIRE_FALSE(parse({"convert", "a.png", "--filter"}).error.empty());
+    REQUIRE_FALSE(parse({"convert", "a.png", "--out-dir"}).error.empty());
+}
