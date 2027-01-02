@@ -10,6 +10,7 @@ add_library(nog_lib
     src/cli/command_handler.cpp
     src/core/formats.cpp
     src/core/conversion_service.cpp
+    src/core/batch.cpp
     src/core/registry.cpp
     src/converters/image_converter.cpp)
 target_include_directories(nog_lib PUBLIC include)
