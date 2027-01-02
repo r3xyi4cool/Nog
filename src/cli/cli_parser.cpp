@@ -16,6 +16,37 @@ ParsedArgs CliParser::parse(int argc, char *argv[]) const
         {
             r.allowOverride = true;
         }
+        else if (a == "-r" || a == "--recursive")
+        {
+            r.recursive = true;
+        }
+        else if (a == "--to")
+        {
+            if (i + 1 >= argc || std::string(argv[i + 1]).empty())
+            {
+                r.error = "Missing value for --to (expected format, e.g. jpg)";
+                return r;
+            }
+            r.toFormat = argv[++i];
+        }
+        else if (a == "--filter")
+        {
+            if (i + 1 >= argc || std::string(argv[i + 1]).empty())
+            {
+                r.error = "Missing value for --filter (expected extension or pattern, e.g. .png)";
+                return r;
+            }
+            r.filter = argv[++i];
+        }
+        else if (a == "--out-dir")
+        {
+            if (i + 1 >= argc || std::string(argv[i + 1]).empty())
+            {
+                r.error = "Missing value for --out-dir (expected directory path)";
+                return r;
+            }
+            r.outDir = argv[++i];
+        }
         else if (a == "--quality")
         {
             if (i + 1 >= argc)
