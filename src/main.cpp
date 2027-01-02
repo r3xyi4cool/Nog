@@ -17,6 +17,11 @@ int main(int argc, char *argv[])
     }
 
     Logger log(parsed.verbose);
-    CommandHandler handler(log, parsed.allowOverride, parsed.options);
+    BatchOptions batch;
+    batch.toFormat = parsed.toFormat;
+    batch.filter = parsed.filter;
+    batch.outDir = parsed.outDir;
+    batch.recursive = parsed.recursive;
+    CommandHandler handler(log, parsed.allowOverride, parsed.options, batch);
     return handler.run(parsed.args);
 }
